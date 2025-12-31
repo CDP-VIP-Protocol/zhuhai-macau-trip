@@ -6,13 +6,24 @@ export interface ItineraryItem {
   type: 'transport' | 'activity' | 'food' | 'hotel';
   cost?: string;
   image?: string;
+  tips?: string; // 新增字段：时间/避坑提示
 }
 
 export interface DayPlan {
   day: number;
   title: string;
   date: string;
+  pace: 'relaxed' | 'moderate' | 'tight'; // 新增字段：节奏
+  paceDescription: string; // 新增字段：节奏描述
   items: ItineraryItem[];
+}
+
+export interface TicketItem {
+  name: string;
+  type: 'required' | 'optional';
+  price: string;
+  platform: string;
+  timing: string;
 }
 
 export const itineraryData: DayPlan[] = [
@@ -20,6 +31,8 @@ export const itineraryData: DayPlan[] = [
     day: 1,
     title: "珠海浪漫海滨之旅",
     date: "2026-01-01",
+    pace: 'relaxed',
+    paceDescription: "非常宽松。景点集中在情侣路沿线，适合慢节奏散步或骑行，没有赶路压力。",
     items: [
       {
         time: "08:00 - 10:00",
@@ -28,7 +41,8 @@ export const itineraryData: DayPlan[] = [
         location: "深圳机场客运站 / 福田汽车站",
         type: "transport",
         cost: "¥60-100/人",
-        image: "/images/hero-bg.jpg"
+        image: "/images/hero-bg.jpg",
+        tips: "元旦出行建议提前3-5天买票，避开早高峰。"
       },
       {
         time: "10:00 - 11:30",
@@ -52,7 +66,8 @@ export const itineraryData: DayPlan[] = [
         description: "漫步情侣路，打卡珠海地标'珠海渔女'，在香炉湾沙滩吹海风。",
         location: "情侣中路",
         type: "activity",
-        image: "/images/lovers-road.jpg"
+        image: "/images/lovers-road.jpg",
+        tips: "建议租共享单车骑行，体验更佳。"
       },
       {
         time: "15:45 - 17:30",
@@ -60,7 +75,8 @@ export const itineraryData: DayPlan[] = [
         description: "参观中国唯一建在海岛上的歌剧院——日月贝，造型独特，是拍照圣地。",
         location: "野狸岛",
         type: "activity",
-        image: "/images/zhuhai-opera.jpg"
+        image: "/images/zhuhai-opera.jpg",
+        tips: "傍晚时分光线最美，适合拍日落和夜景。"
       },
       {
         time: "19:00 - 20:30",
@@ -76,13 +92,16 @@ export const itineraryData: DayPlan[] = [
     day: 2,
     title: "澳门中西文化探索",
     date: "2026-01-02",
+    pace: 'moderate',
+    paceDescription: "节奏适中，但需注意通关时间。元旦口岸人多，建议早起排队，预留充足通关时间。",
     items: [
       {
         time: "08:00 - 09:30",
         title: "过关前往澳门",
         description: "经拱北口岸过关，乘坐免费发财车或公交前往市区。",
         location: "拱北口岸",
-        type: "transport"
+        type: "transport",
+        tips: "⚠️ 关键节点：建议8:00前到达口岸，预留1-1.5小时通关。"
       },
       {
         time: "09:30 - 12:30",
@@ -90,7 +109,8 @@ export const itineraryData: DayPlan[] = [
         description: "游览议事亭前地、玫瑰圣母堂，打卡大三巴牌坊和恋爱巷。",
         location: "大三巴牌坊",
         type: "activity",
-        image: "/images/macau-ruins.jpg"
+        image: "/images/macau-ruins.jpg",
+        tips: "大三巴人多，建议走侧面小路拍照避开人群。"
       },
       {
         time: "12:30 - 14:00",
@@ -106,14 +126,16 @@ export const itineraryData: DayPlan[] = [
         description: "参观威尼斯人度假村，体验贡多拉船，打卡巴黎铁塔。",
         location: "路氹金光大道",
         type: "activity",
-        image: "/images/macau-venetian.jpg"
+        image: "/images/macau-venetian.jpg",
+        tips: "威尼斯人内部很大，容易迷路，建议下载室内地图。"
       },
       {
         time: "18:30 - 20:00",
         title: "返程回珠海",
         description: "从口岸过关返回珠海。",
         location: "拱北口岸",
-        type: "transport"
+        type: "transport",
+        tips: "建议19:00前开始返程，避免太晚没车。"
       },
       {
         time: "20:00 - 22:30",
@@ -155,5 +177,36 @@ export const attractions = [
     image: "/images/zhuhai-opera.jpg",
     location: "珠海市香洲区野狸岛",
     tags: ["建筑", "夜景", "文化"]
+  }
+];
+
+export const ticketList: TicketItem[] = [
+  {
+    name: "深圳 ↔ 珠海 往返车票",
+    type: "required",
+    price: "¥120-200/人",
+    platform: "珠海公交旅运 / 铁路12306",
+    timing: "提前3-5天"
+  },
+  {
+    name: "澳门威尼斯人贡多拉船票",
+    type: "optional",
+    price: "约 MOP 135",
+    platform: "现场 / 飞猪 / 携程",
+    timing: "随买随用"
+  },
+  {
+    name: "澳门巴黎铁塔观景台",
+    type: "optional",
+    price: "约 MOP 75",
+    platform: "现场 / 飞猪 / 携程",
+    timing: "随买随用"
+  },
+  {
+    name: "珠海日月贝剧院演出票",
+    type: "optional",
+    price: "视剧目而定",
+    platform: "珠海大剧院公众号",
+    timing: "提前1-2周"
   }
 ];

@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { attractions, itineraryData } from "@/lib/data";
-import { ArrowRight, MapPin, Clock, Wallet, Info } from "lucide-react";
+import { attractions, itineraryData, ticketList } from "@/lib/data";
+import { ArrowRight, MapPin, Clock, Wallet, Info, Ticket, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
@@ -92,6 +92,19 @@ export default function Home() {
             
             {itineraryData.map((day) => (
               <TabsContent key={`day${day.day}`} value={`day${day.day}`} className="space-y-8">
+                {/* Pace Indicator */}
+                <div className={`flex items-start gap-3 p-4 rounded-xl mb-8 ${
+                  day.pace === 'relaxed' ? 'bg-green-50 text-green-800 border border-green-100' :
+                  day.pace === 'moderate' ? 'bg-blue-50 text-blue-800 border border-blue-100' :
+                  'bg-orange-50 text-orange-800 border border-orange-100'
+                }`}>
+                  <Clock className="w-5 h-5 mt-0.5 shrink-0" />
+                  <div>
+                    <span className="font-bold block mb-1">行程节奏：{day.pace === 'relaxed' ? '轻松' : day.pace === 'moderate' ? '适中' : '紧凑'}</span>
+                    <p className="text-sm opacity-90">{day.paceDescription}</p>
+                  </div>
+                </div>
+
                 <div className="relative border-l-2 border-primary/20 ml-4 md:ml-8 space-y-12 pb-4">
                   {day.items.map((item, index) => (
                     <motion.div 
@@ -123,6 +136,13 @@ export default function Home() {
                           <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
                           <p className="text-muted-foreground mb-4 leading-relaxed">{item.description}</p>
                           
+                          {item.tips && (
+                            <div className="flex items-start gap-2 mb-4 p-3 rounded-lg bg-yellow-50 text-yellow-800 text-sm border border-yellow-100">
+                              <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
+                              <span>{item.tips}</span>
+                            </div>
+                          )}
+
                           <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                             {item.location && (
                               <div className="flex items-center gap-1.5">
@@ -199,6 +219,56 @@ export default function Home() {
                     <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                       {spot.description}
                     </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ticket Section */}
+      <section className="py-16 bg-primary/5">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">购票清单</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              为您整理了行程中需要提前购买或现场购买的票务信息，助您出行无忧。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ticketList.map((ticket, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className={`h-full border-t-4 ${ticket.type === 'required' ? 'border-t-red-500' : 'border-t-blue-400'} shadow-sm hover:shadow-md transition-shadow`}>
+                  <CardHeader>
+                    <div className="flex justify-between items-start mb-2">
+                      <div className={`text-xs font-bold px-2 py-1 rounded uppercase tracking-wider ${ticket.type === 'required' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}`}>
+                        {ticket.type === 'required' ? '必买' : '可选'}
+                      </div>
+                      <Ticket className="w-5 h-5 text-muted-foreground/50" />
+                    </div>
+                    <CardTitle className="text-lg font-bold">{ticket.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 text-sm">
+                    <div className="flex justify-between py-2 border-b border-dashed">
+                      <span className="text-muted-foreground">参考价格</span>
+                      <span className="font-bold text-primary">{ticket.price}</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-b border-dashed">
+                      <span className="text-muted-foreground">购买平台</span>
+                      <span className="font-medium">{ticket.platform}</span>
+                    </div>
+                    <div className="flex justify-between py-2">
+                      <span className="text-muted-foreground">建议时间</span>
+                      <span className="font-medium text-orange-600">{ticket.timing}</span>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
